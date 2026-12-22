@@ -2,6 +2,8 @@
 
 An interactive **IoT Fleet Management & E-Mobility Telematics** web application built with **Vue 3, TypeScript, Tailwind CSS, ECharts, and Leaflet**.
 
+**Live Demo**: [https://voltfleet-iot-demo.pages.dev](https://voltfleet-iot-demo.pages.dev)
+
 ## Overview
 
 VoltFleet Cloud demonstrates end-to-end connected vehicle monitoring and device protocol workflows, including live fleet telemetry, geofencing, 4G remote command packet inspection, CAN 2.0B frame decoding, and OTA firmware chunking.
