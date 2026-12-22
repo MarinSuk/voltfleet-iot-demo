@@ -1,44 +1,27 @@
-# VoltFleet Cloud — Smart E-Mobility IoT & Telematics Platform
+# VoltFleet Cloud
 
-An interactive, Western SaaS-grade **IoT Fleet Management & Vehicle Telematics Platform** built with **Vue 3 + TypeScript + Tailwind CSS + ECharts + Leaflet**.
+An interactive **IoT Fleet Management & E-Mobility Telematics** web application built with **Vue 3, TypeScript, Tailwind CSS, ECharts, and Leaflet**.
 
-Designed to showcase real-world connected e-mobility & smart hardware engineering: live GNSS fleet tracking, hysteresis-buffered geofencing, 32-byte Big-Endian 4G remote control over MQTT QoS 1, CAN 2.0B binary protocol decoding, and 256-byte OTA firmware slicing with dual Modbus CRC-16 checksums.
+## Overview
 
-## Key Features
+VoltFleet Cloud demonstrates end-to-end connected vehicle monitoring and device protocol workflows, including live fleet telemetry, geofencing, 4G remote command packet inspection, CAN 2.0B frame decoding, and OTA firmware chunking.
 
-1. **Fleet Overview Dashboard**
-   - Live KPI metrics (online ratio, average battery SOC, daily distance, 4G command ACK rate)
-   - ECharts 7-day fleet mileage & ride session analytics + real-time BMS SOC distribution
-   - Searchable, filterable shadow table auto-polled every 3 seconds
-2. **Live Map & Geofencing**
-   - Dark CartoDB + Leaflet map with smooth simulated e-bike movement & trailing GPS paths
-   - Deep BMS (12S cell delta, voltage, current, MOS temp), MCU (speed, watts, cadence), and TCU (4G CSQ, GNSS satellites) inspector
-   - Click-to-place circular geofences with **±5m Haversine hysteresis buffering** to prevent GPS drift alert storms
-3. **4G Remote Command Console (MQTT QoS 1)**
-   - Dispatch `Power ON/OFF`, `Arm/Disarm Lock`, `Find Vehicle`, and `Headlight Toggle`
-   - Real-time byte-by-byte **32-byte Big-Endian packet inspector** (`0xFF` unchanged masks, 1-byte BCC XOR checksum, `0x0A` tail)
-   - Demonstrates safety guards (rejecting `Arm Lock` when `ACC=ON`) and offline timeouts
-4. **CAN 2.0B Decoder & OTA CRC-16 Lab**
-   - Interactive binary CAN 2.0B parser supporting bitmask extraction (`(byte >> k) & 1`) and two's complement signed integers (negative temperatures & discharge current)
-   - Upload any binary file or generate a sample firmware image to inspect **256-byte OTA frames**, per-chunk **Modbus CRC-16 (`0xA001`)**, frame XOR, and whole-file anti-brick CRC-16
+## Core Modules
 
-## Zero-Backend Demo Architecture (Ready for Real Spring Boot / Node.js)
+- **Fleet Overview Dashboard**: Real-time KPI summary (online rate, average SOC, daily mileage, command ACK rate), 7-day mileage & SOC distribution charts (ECharts), and an auto-refreshing device shadow table with search and status filtering.
+- **Live Map & Geofencing**: Interactive Leaflet map with simulated GNSS movement, trailing routes, BMS/MCU/TCU telemetry inspection, and circular geofences using ±5m Haversine hysteresis buffering to prevent GPS drift false alerts.
+- **4G Remote Command Console**: Simulated MQTT QoS 1 remote controls (`Power ON/OFF`, `Arm/Disarm Lock`, `Find Vehicle`, `Headlight`) with a live 32-byte Big-Endian packet inspector, BCC XOR checksum verification, safety-interlock checks, and offline timeout handling.
+- **CAN 2.0B Decoder & OTA Lab**: Interactive hex frame parser (bitmask & signed two's complement decoding) and a 256-byte OTA firmware slicer with per-frame and full-file Modbus CRC-16 checksums.
 
-All views communicate via a standard **Axios** client (`src/api/http.ts`).
-- **Demo Mode (default)**: Uses a custom Axios adapter backed by an in-browser simulation engine + `localStorage` persistence — zero cold-start latency, 100% free hosting on Cloudflare Pages / Vercel.
-- **Production Mode**: Set `VITE_API_BASE_URL=https://your-api.example.com` in `.env` to point the exact same Axios layer directly at a Java Spring Boot / Node.js + EMQX + Kafka/RabbitMQ backend.
+## Tech Stack
 
-## Local Development
+- **Frontend**: Vue 3, TypeScript, Vite, Vue Router, Tailwind CSS
+- **Visualization**: ECharts, Leaflet, Lucide Icons
+- **Data Layer**: Axios (runs with an in-browser mock adapter + `localStorage` persistence by default; supports switching to a real backend API via `VITE_API_BASE_URL`)
+
+## Run Locally
 
 ```bash
 npm install
 npm run dev
 ```
-
-## Free Deployment (Cloudflare Pages / Vercel)
-
-1. Push this folder to a GitHub repository.
-2. In **Cloudflare Pages** (or **Vercel**), connect the repo with:
-   - **Build command**: `npm run build`
-   - **Output directory**: `dist`
-3. Deploy — live HTTPS URL ready in ~30 seconds at **$0/month**.
