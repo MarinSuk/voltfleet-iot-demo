@@ -9,7 +9,7 @@
 
         <!-- Floating Legend -->
         <div
-          class="pointer-events-none absolute left-4 top-4 z-[400] flex flex-wrap items-center gap-2 rounded-xl border border-slate-800/90 bg-surface-950/85 px-3 py-2 text-[11px] backdrop-blur-md"
+          class="pointer-events-none absolute left-14 top-3 z-[400] flex flex-wrap items-center gap-2 rounded-xl border border-slate-800/90 bg-surface-950/90 px-3 py-2 text-[11px] backdrop-blur-md"
         >
           <span class="flex items-center gap-1.5 text-emerald-300">
             <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span> Riding
@@ -282,12 +282,22 @@ function initMap() {
     zoomControl: true,
   });
 
-  // Free CartoDB Dark Matter tiles — ultra-sleek SaaS dark map aesthetic, no API key required
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
-    maxZoom: 19,
-  }).addTo(map);
+  // Free Esri Dark Gray Canvas tiles (base + street/place labels) — native dark SaaS style, no API key required
+  L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    {
+      attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap contributors',
+      maxZoom: 16,
+    }
+  ).addTo(map);
+
+  L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+    {
+      maxZoom: 16,
+      opacity: 0.85,
+    }
+  ).addTo(map);
 
   map.on('click', (e: L.LeafletMouseEvent) => {
     newFence.lat = Number(e.latlng.lat.toFixed(5));
